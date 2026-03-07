@@ -10,7 +10,6 @@ dvgrab supports several output formats, selected with `-format TYPE` or inferred
 | `dif` | `.dif` | Raw DV stream (DIF naming) | -- |
 | `dv1` | `.avi` | AVI Type 1 (integrated DV track) | -- |
 | `dv2` / `avi` | `.avi` | AVI Type 2 (separate audio track) | -- |
-| `qt` / `mov` | `.mov` | QuickTime DV movie | libquicktime |
 | `jpeg` / `jpg` | `.jpeg` | Sequence of JPEG images | libdv + libjpeg |
 | `mpeg2` / `hdv` | `.m2t` | MPEG-2 Transport Stream (HDV) | -- |
 
@@ -33,10 +32,6 @@ Stores a single, integrated DV track in an AVI container. The DV format natively
 Stores separate DV video and audio tracks in an AVI container. More widely compatible with video editing applications. When libdv is available at compile time, it produces higher quality audio with error handling (avoiding audio "bleeps" from tape errors).
 
 By default, Type 2 AVI files are limited to 1GB. Use `-opendml` to enable OpenDML extensions for files larger than 1GB. dvgrab automatically enables OpenDML when `-frames` or `-size` would produce files exceeding 1GB.
-
-### QuickTime (`qt` / `mov`)
-
-Requires libquicktime at compile time. Creates a QuickTime movie with a separate audio track in twos complement format. Supports the `-24p` and `-24pa` options for 24 fps modes.
 
 ### JPEG (`jpeg` / `jpg`)
 
@@ -69,6 +64,5 @@ If the base filename includes an extension, dvgrab infers the format:
 | `.avi` | dv2 (AVI Type 2) |
 | `.dv` | raw |
 | `.dif` | dif |
-| `.mov` | QuickTime |
 | `.jpg` / `.jpeg` | JPEG |
 | `.m2t` | MPEG-2 TS |

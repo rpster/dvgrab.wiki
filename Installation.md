@@ -16,7 +16,6 @@
 | Library | Minimum Version | Purpose |
 |---------|----------------|---------|
 | libdv | 0.103 | DV frame decoding, improved dv2 AVI audio, JPEG output |
-| libquicktime | 0.9.5 | QuickTime (.mov) format support |
 | libjpeg | -- | JPEG still image output (also requires libdv) |
 | Linux V4L2 headers | -- | USB UVC device support (`linux/videodev2.h`) |
 
@@ -50,7 +49,7 @@ For Raspberry Pi kernel compilation, see the official guide: https://www.raspber
 ```bash
 sudo apt-get install \
     libraw1394-dev libiec61883-dev libavc1394-dev \
-    libdv4-dev libjpeg-dev libquicktime-dev \
+    libdv4-dev libjpeg-dev \
     autoconf automake gcc g++ make
 ```
 
@@ -77,7 +76,6 @@ sudo make install
 ### Configure Options
 
 - `--with-libdv` / `--without-libdv` -- Enable/disable libdv support (default: auto-detect)
-- `--with-libquicktime` / `--without-libquicktime` -- Enable/disable QuickTime support (default: auto-detect)
 - `--with-libjpeg` / `--without-libjpeg` -- Enable/disable JPEG support (default: auto-detect)
 - `--prefix=PATH` -- Installation prefix (default: `/usr/local`)
 - `--with-efence` -- Enable ElectricFence debugging
