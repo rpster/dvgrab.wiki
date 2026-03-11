@@ -33,8 +33,6 @@ sudo modprobe raw1394
 sudo modprobe ohci1394
 ```
 
-If `modprobe firewire-ohci` fails with "Module not found", your kernel was compiled without FireWire support. This is common on **Raspberry Pi OS** and other embedded Linux images, which do not include FireWire drivers by default. You will need to compile a custom kernel with FireWire enabled — see the [Kernel Requirements](Installation#kernel-requirements) section in the Installation guide.
-
 For USB UVC devices:
 
 ```bash

@@ -16,31 +16,9 @@
 | Library | Minimum Version | Purpose |
 |---------|----------------|---------|
 | libdv | 0.103 | DV frame decoding, improved dv2 AVI audio, JPEG output |
+| libquicktime | 0.9.5 | QuickTime (.mov) format support |
 | libjpeg | -- | JPEG still image output (also requires libdv) |
 | Linux V4L2 headers | -- | USB UVC device support (`linux/videodev2.h`) |
-
-## Kernel Requirements
-
-dvgrab requires a Linux kernel compiled with FireWire (IEEE 1394) support. The following kernel config options must be enabled (as built-in `=y` or modules `=m`):
-
-- `CONFIG_FIREWIRE` -- FireWire driver core
-- `CONFIG_FIREWIRE_OHCI` -- OHCI-1394 controller support
-
-Most desktop Linux distributions (Debian, Ubuntu, Fedora, etc.) ship kernels with these options already enabled. However, **Raspberry Pi OS and other embedded/minimal Linux images do not include FireWire support by default**. On these platforms you must compile a custom kernel with FireWire enabled.
-
-To check whether your running kernel has FireWire support:
-
-```bash
-# Method 1 (if /proc/config.gz exists)
-zcat /proc/config.gz | grep FIREWIRE
-
-# Method 2 (Debian/Ubuntu)
-grep FIREWIRE /boot/config-$(uname -r)
-```
-
-You should see `CONFIG_FIREWIRE=m` (or `=y`) and `CONFIG_FIREWIRE_OHCI=m` (or `=y`). If these are not set or are set to `n`, you need to recompile your kernel.
-
-For Raspberry Pi kernel compilation, see the official guide: https://www.raspberrypi.com/documentation/computers/linux_kernel.html. When configuring the kernel, enable **Device Drivers → IEEE 1394 (FireWire) support** and **OHCI-1394** under it.
 
 ## Installing Dependencies
 
@@ -49,7 +27,7 @@ For Raspberry Pi kernel compilation, see the official guide: https://www.raspber
 ```bash
 sudo apt-get install \
     libraw1394-dev libiec61883-dev libavc1394-dev \
-    libdv4-dev libjpeg-dev \
+    libdv4-dev libjpeg-dev libquicktime-dev \
     autoconf automake gcc g++ make
 ```
 
@@ -76,6 +54,7 @@ sudo make install
 ### Configure Options
 
 - `--with-libdv` / `--without-libdv` -- Enable/disable libdv support (default: auto-detect)
+- `--with-libquicktime` / `--without-libquicktime` -- Enable/disable QuickTime support (default: auto-detect)
 - `--with-libjpeg` / `--without-libjpeg` -- Enable/disable JPEG support (default: auto-detect)
 - `--prefix=PATH` -- Installation prefix (default: `/usr/local`)
 - `--with-efence` -- Enable ElectricFence debugging

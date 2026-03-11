@@ -46,6 +46,8 @@ Options longer than a single character can use one or two leading hyphens. Argum
 |--------|-------------|
 | `-f`, `-format TYPE` | Set output format (default: raw). See [Output Formats](Output-Formats) |
 | `-opendml` | Enable OpenDML extensions for dv2 AVI files >1GB |
+| `-24p` | Set QuickTime frame rate to 24 fps |
+| `-24pa` | Remove 2:3:3:2 pulldown for 24p Advanced (QuickTime only) |
 
 ### File Naming
 

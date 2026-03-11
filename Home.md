@@ -6,7 +6,7 @@
 
 - Capture DV and HDV video from FireWire camcorders
 - USB UVC device support via V4L2
-- Multiple output formats: raw DV, AVI (Type 1 & 2), JPEG sequences, MPEG2-TS
+- Multiple output formats: raw DV, AVI (Type 1 & 2), QuickTime, JPEG sequences, MPEG2-TS
 - Interactive mode for camcorder VTR control (play, pause, rewind, fast-forward)
 - Automatic file splitting by size, frame count, duration, or new recordings
 - Collection-based splitting for DVD archival
