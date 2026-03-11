@@ -1,6 +1,7 @@
 **dvgrab Wiki**
 
 - [Home](Home)
+- [Kernel Setup](Kernel-Setup)
 - [Installation](Installation)
 - [Usage Guide](Usage-Guide)
 - [Output Formats](Output-Formats)
